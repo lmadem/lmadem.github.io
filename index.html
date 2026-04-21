@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lohith Madem | Data & Analytics Specialist</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #F7F5F0; /* Warm Ivory */
+            --surface-color: #FFFFFF;
+            --primary-color: #7C8973; /* Sage Green */
+            --primary-hover: #6A7662;
+            --accent-color: #936B58; /* Umber */
+            --text-main: #2C332E; /* Slate / Forest */
+            --text-muted: #626C65;
+            --border-color: #E3E0D8;
+            --glass-bg: rgba(247, 245, 240, 0.85);
+            --glass-border: rgba(227, 224, 216, 0.5);
+            --shadow-sm: 0 4px 6px -1px rgba(44, 51, 46, 0.05), 0 2px 4px -1px rgba(44, 51, 46, 0.03);
+            --shadow-md: 0 10px 15px -3px rgba(44, 51, 46, 0.05), 0 4px 6px -2px rgba(44, 51, 46, 0.025);
+            --shadow-lg: 0 20px 25px -5px rgba(44, 51, 46, 0.05), 0 10px 10px -5px rgba(44, 51, 46, 0.02);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            line-height: 1.2;
+            color: var(--text-main);
+        }
+
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        a:hover { color: var(--accent-color); }
+
+        /* Organic Background SVGs */
+        .bg-shape {
+            position: absolute;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .bg-shape-1 {
+            top: -100px; right: -100px;
+            width: 800px; height: 800px;
+            background: radial-gradient(circle, rgba(124, 137, 115, 0.08) 0%, rgba(247, 245, 240, 0) 70%);
+        }
+
+        .bg-shape-2 {
+            top: 40%; left: -200px;
+            width: 1000px; height: 1000px;
+            background: radial-gradient(circle, rgba(147, 107, 88, 0.06) 0%, rgba(247, 245, 240, 0) 70%);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -12px; left: 0;
+            width: 60px; height: 3px;
+            background-color: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section { padding: 7rem 0; position: relative; }
+
+        /* Navbar */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0;
+            padding: 1.5rem 0;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        nav.scrolled { padding: 1rem 0; box-shadow: var(--shadow-sm); }
+
+        .nav-container {
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem; font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+        .nav-links a {
+            font-weight: 500; font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+        .nav-links a:hover { color: var(--primary-color); }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex; align-items: center;
+            padding-top: 5rem;
+        }
+
+        .hero-greeting {
+            color: var(--primary-color);
+            font-weight: 600; font-size: 1.1rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem; font-weight: 700;
+            margin-bottom: 1rem; letter-spacing: -1.5px;
+            color: var(--text-main);
+        }
+
+        .hero h2 {
+            font-size: 2.2rem; color: var(--text-muted);
+            font-weight: 400; margin-bottom: 2rem;
+        }
+
+        .hero p {
+            font-size: 1.25rem; color: var(--text-muted);
+            margin-bottom: 3rem; max-width: 650px;
+            line-height: 1.8;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            border-radius: 30px;
+            font-weight: 500;
+            font-family: 'Outfit', sans-serif;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+            box-shadow: 0 4px 15px rgba(124, 137, 115, 0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(124, 137, 115, 0.4);
+            color: white;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--text-main);
+            border: 2px solid var(--border-color);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            background-color: rgba(124, 137, 115, 0.05);
+        }
+
+        .hero-btns { display: flex; gap: 1rem; }
+
+        /* About */
+        .about-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 5rem; align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem; font-size: 1.15rem;
+            color: var(--text-muted); line-height: 1.8;
+        }
+
+        .about-visual {
+            position: relative;
+            background: var(--surface-color);
+            border-radius: 24px;
+            box-shadow: var(--shadow-lg);
+            padding: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .about-visual::before {
+            content: '';
+            position: absolute;
+            top: -20px; right: -20px; bottom: 20px; left: 20px;
+            border: 2px dashed var(--primary-color);
+            border-radius: 24px;
+            z-index: -1; opacity: 0.3;
+        }
+        
+        .abstract-svg {
+            width: 100%; height: auto;
+            max-width: 300px;
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            background: var(--surface-color);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary-color);
+        }
+
+        .skill-category h3 {
+            margin-bottom: 1.5rem; color: var(--primary-color);
+            font-size: 1.3rem;
+        }
+
+        .skill-tags { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+        .skill-tag {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            padding: 0.5rem 1.25rem;
+            border-radius: 20px;
+            font-size: 0.9rem; font-weight: 500;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+        
+        .skill-category:hover .skill-tag {
+            background-color: rgba(124, 137, 115, 0.05);
+            border-color: rgba(124, 137, 115, 0.2);
+        }
+
+        /* Experience */
+        .timeline { position: relative; max-width: 900px; margin: 0 auto; }
+
+        .timeline::before {
+            content: ''; position: absolute;
+            top: 0; bottom: 0; left: 0;
+            width: 2px; background-color: var(--border-color);
+        }
+
+        .timeline-item {
+            position: relative; padding-left: 3.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .timeline-item:last-child { margin-bottom: 0; }
+
+        .timeline-dot {
+            position: absolute; left: -7px; top: 5px;
+            width: 16px; height: 16px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            box-shadow: 0 0 0 5px var(--bg-color);
+            transition: var(--transition);
+        }
+        
+        .timeline-item:hover .timeline-dot {
+            transform: scale(1.3);
+            background-color: var(--accent-color);
+        }
+
+        .timeline-date {
+            font-size: 0.95rem; color: var(--accent-color);
+            font-weight: 600; margin-bottom: 0.5rem;
+            display: block; letter-spacing: 0.5px;
+        }
+
+        .timeline-content {
+            background: var(--surface-color);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+        
+        .timeline-item:hover .timeline-content {
+            box-shadow: var(--shadow-md);
+            border-color: rgba(147, 107, 88, 0.3);
+        }
+
+        .timeline-content h3 { font-size: 1.4rem; margin-bottom: 0.25rem; }
+        .timeline-content h4 {
+            font-size: 1.1rem; color: var(--text-muted);
+            font-weight: 400; margin-bottom: 1.25rem;
+        }
+        .timeline-content p { color: var(--text-muted); line-height: 1.7; }
+
+        /* Projects */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .project-card {
+            background: var(--surface-color);
+            border-radius: 20px; padding: 2.5rem;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            display: flex; flex-direction: column;
+            border: 1px solid var(--border-color);
+            position: relative; overflow: hidden;
+        }
+
+        .project-card::before {
+            content: ''; position: absolute;
+            top: 0; left: 0; width: 100%; height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            opacity: 0; transition: var(--transition);
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: transparent;
+        }
+
+        .project-card:hover::before { opacity: 1; }
+
+        .project-title { font-size: 1.6rem; margin-bottom: 1rem; }
+        .project-desc {
+            color: var(--text-muted); margin-bottom: 2rem;
+            flex-grow: 1; line-height: 1.7;
+        }
+
+        .project-tech {
+            margin-bottom: 2rem;
+            display: flex; flex-wrap: wrap; gap: 0.5rem;
+        }
+
+        .project-tech span {
+            display: inline-block;
+            font-size: 0.8rem; font-weight: 600;
+            color: var(--primary-color);
+            background: rgba(124, 137, 115, 0.1);
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .project-links {
+            display: flex; gap: 1.5rem;
+            margin-top: auto;
+            border-top: 1px solid var(--border-color);
+            padding-top: 1.5rem;
+        }
+
+        .project-link {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            font-size: 0.95rem; font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .project-link:hover { color: var(--accent-color); }
+
+        .project-link svg {
+            width: 18px; height: 18px;
+            transition: var(--transition);
+        }
+
+        .project-link:hover svg {
+            transform: translateX(4px) translateY(-4px);
+        }
+
+        /* Contact */
+        .contact-section {
+            background-color: var(--surface-color);
+            border-radius: 30px;
+            padding: 6rem 3rem;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+        
+        .contact-section::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 5px;
+            background: linear-gradient(90deg, var(--accent-color), var(--primary-color));
+        }
+
+        .contact-content { max-width: 600px; margin: 0 auto; position: relative; z-index: 2; }
+        
+        .contact-content h2 { margin-bottom: 1.5rem; }
+
+        .contact-content p {
+            font-size: 1.25rem; color: var(--text-muted);
+            margin-bottom: 3rem;
+        }
+
+        .contact-info {
+            display: flex; justify-content: center; gap: 3rem;
+            margin-bottom: 0; flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex; align-items: center; gap: 0.75rem;
+            font-size: 1.15rem; color: var(--text-main);
+            font-weight: 500; transition: var(--transition);
+        }
+        
+        .contact-item:hover { color: var(--primary-color); }
+
+        footer {
+            text-align: center; padding: 2.5rem 0;
+            color: var(--text-muted); font-size: 0.95rem;
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0; transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+        .delay-3 { transition-delay: 0.3s; }
+
+        @media (max-width: 900px) {
+            .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+            .projects-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3.2rem; }
+            .hero h2 { font-size: 1.6rem; }
+            .nav-links { display: none; }
+            .section-title { font-size: 2.2rem; }
+            .contact-info { flex-direction: column; gap: 1.5rem; align-items: center; }
+            .timeline-item { padding-left: 2.5rem; }
+            section { padding: 5rem 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-shape bg-shape-1"></div>
+    <div class="bg-shape bg-shape-2"></div>
+
+    <nav id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">LM.</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero container" id="home">
+        <div class="hero-content fade-in">
+            <span class="hero-greeting">Hi, I'm Lohith Madem</span>
+            <h1>Data Visualization & <br>Analytics Specialist</h1>
+            <h2>Bridging the gap between legacy systems and modern data solutions.</h2>
+            <p>I specialize in transforming complex, manual institutional processes into automated, real-time architectures. Driven by a deep interest in the intersection of digital innovation and organizational behavior.</p>
+            <div class="hero-btns">
+                <a href="#projects" class="btn btn-primary">View My Work</a>
+                <a href="#contact" class="btn btn-outline">Let's Connect</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="container" id="about">
+        <h2 class="section-title fade-in">About Me</h2>
+        <div class="about-grid">
+            <div class="about-text fade-in delay-1">
+                <p>I am a data specialist with over seven years of hands-on experience designing and deploying enterprise-grade analytics systems within large public universities and global organizations like ASML and Wipro.</p>
+                <p>My work sits at the fascinating intersection of <strong>digital innovation, organizational behavior, and information systems</strong>. I don't just build dashboards; I study how institutions adopt, resist, and adapt to digital transformation. I have a proven track record of guiding departments through the complex shift from legacy workflows to modern, data-driven ecosystems.</p>
+                <p>Whether it's engineering end-to-end ETL pipelines across 50+ enterprise datasets or spearheading the modernization of reporting for a $2B capital construction portfolio, my goal is always the same: replacing static inefficiencies with real-time, actionable insights while maintaining strong stakeholder alignment.</p>
+            </div>
+            <div class="about-visual fade-in delay-2">
+                <svg class="abstract-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <path fill="var(--primary-color)" fill-opacity="0.8" d="M42.7,-73.4C55.9,-67.8,67.6,-57.3,76.5,-44.5C85.4,-31.7,91.5,-15.8,89.9,-1C88.3,13.8,79.1,27.6,70.1,40.4C61.1,53.2,52.3,65,40.2,73.1C28.1,81.2,14,85.6,0.2,85.3C-13.7,84.9,-27.3,79.8,-39.8,72C-52.3,64.2,-63.7,53.7,-72.1,41.2C-80.5,28.7,-85.9,14.3,-86.5,-0.3C-87.1,-15,-82.9,-30,-74.6,-42.6C-66.3,-55.2,-53.9,-65.4,-40.4,-70.8C-26.9,-76.2,-13.4,-76.8,1.2,-78.9C15.8,-81,31.6,-84.6,42.7,-73.4Z" transform="translate(100 100)" />
+                    <path fill="var(--accent-color)" fill-opacity="0.6" d="M37.6,-66.1C48.7,-59.8,57.7,-48.5,65.3,-36.1C72.9,-23.7,79,-10.2,78.2,3C77.4,16.2,69.7,29.1,60.2,39.6C50.7,50.1,39.4,58.2,26.7,64.3C14,70.4,0,74.5,-13.4,72.4C-26.8,70.3,-39.6,62,-50.6,51.8C-61.6,41.6,-70.8,29.5,-75.4,15.8C-80,2.1,-80,-13.2,-74.1,-26.3C-68.2,-39.4,-56.4,-50.3,-43.3,-55.8C-30.2,-61.3,-15.1,-61.4,-0.6,-60.3C13.9,-59.2,27.8,-57,37.6,-66.1Z" transform="translate(100 100) scale(0.8) rotate(45)" />
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <section class="container" id="skills">
+        <h2 class="section-title fade-in">Technical Expertise</h2>
+        <div class="skills-grid">
+            <div class="skill-category fade-in">
+                <h3>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                    Visualization & Modeling
+                </h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Power BI</span>
+                    <span class="skill-tag">DAX</span>
+                    <span class="skill-tag">M Query</span>
+                    <span class="skill-tag">Tableau</span>
+                    <span class="skill-tag">Spotfire</span>
+                    <span class="skill-tag">Fabric</span>
+                    <span class="skill-tag">Pandas & NumPy</span>
+                </div>
+            </div>
+            
+            <div class="skill-category fade-in delay-1">
+                <h3>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                    Programming
+                </h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">SQL</span>
+                    <span class="skill-tag">PL/SQL</span>
+                    <span class="skill-tag">C</span>
+                    <span class="skill-tag">VBScript</span>
+                    <span class="skill-tag">Excel Macros</span>
+                </div>
+            </div>
+
+            <div class="skill-category fade-in delay-2">
+                <h3>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+                    Data Tools & Platforms
+                </h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">AWS EC2 & Redshift</span>
+                    <span class="skill-tag">Azure</span>
+                    <span class="skill-tag">Workday</span>
+                    <span class="skill-tag">SAP</span>
+                    <span class="skill-tag">eBuilder</span>
+                    <span class="skill-tag">Denodo</span>
+                    <span class="skill-tag">Git</span>
+                </div>
+            </div>
+
+            <div class="skill-category fade-in delay-3">
+                <h3>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+                    ETL Tools
+                </h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">DSP</span>
+                    <span class="skill-tag">ODI</span>
+                    <span class="skill-tag">Informatica</span>
+                    <span class="skill-tag">SAP Data Services</span>
+                    <span class="skill-tag">KNIME</span>
+                    <span class="skill-tag">Databricks</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container" id="experience">
+        <h2 class="section-title fade-in">Professional Experience</h2>
+        <div class="timeline">
+            
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="timeline-date">Nov 2024 – Present</span>
+                    <h3>Data Visualization & Analytics Specialist</h3>
+                    <h4>University of Maryland - Facilities Management, Planning & Construction</h4>
+                    <p>Designed and delivered enterprise-grade analytics solutions for a $2B capital construction portfolio across 150+ active projects. Led the transformation of a 150-page static manual report into a real-time Power BI dashboard, eliminating a two-week reporting lag. Achieved an 80-85% adoption rate among executive leadership without organizational mandate through a phased rollout strategy. Engineered end-to-end ETL pipelines automating data refresh across 50+ enterprise datasets.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="timeline-date">Aug 2023 – Sep 2024</span>
+                    <h3>Data Integration & Automation Specialist</h3>
+                    <h4>University of Maryland</h4>
+                    <p>Supported the university's institution-wide enterprise transition to Workday. Designed and executed complex data migration workflows, moving financial and project data from legacy Kuali Financial Systems. Built Python-based validation programs to guarantee data accuracy and integrity, and studied adoption friction across departments to inform future user-centered design approaches.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="timeline-date">Oct 2021 – May 2023</span>
+                    <h3>Graduate Data Assistant</h3>
+                    <h4>University of Maryland</h4>
+                    <p>Developed Python automation scripts that improved reporting efficiency by 95% by extracting structured financial data from large PDF files. Streamlined recurring tasks within the eBuilder platform and authored extensive training materials to support user onboarding.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="timeline-date">Jun 2022 – Aug 2022</span>
+                    <h3>Data Integration & Automation Intern</h3>
+                    <h4>ASML</h4>
+                    <p>Automated data extraction workflows using Python and VBA for the world's leading semiconductor equipment manufacturer. Independently designed Spotfire dashboards to support the system integration group, enhancing operational data visibility.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="timeline-date">Mar 2019 – Jul 2021</span>
+                    <h3>Data Engineer</h3>
+                    <h4>Wipro Technologies</h4>
+                    <p>Designed ETL pipeline architecture and executed large-scale data migrations from legacy Oracle/SQL Server to SAP environments. Developed PL/SQL automation procedures and Python-based data cleansing routines to ensure enterprise data quality.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="container" id="projects">
+        <h2 class="section-title fade-in">Featured Projects</h2>
+        <div class="projects-grid">
+            
+            <div class="project-card fade-in">
+                <h3 class="project-title">Monthly Briefing Dashboard</h3>
+                <div class="project-tech">
+                    <span>Power BI</span>
+                    <span>DAX</span>
+                    <span>eBuilder DW</span>
+                </div>
+                <p class="project-desc">A complete real-time evolution of a 150-page static PDF report managing a $2B capital construction portfolio. Automated daily data refreshes, eliminating manual reporting dependencies and two-week data lags while maintaining familiar structural hierarchies for seamless executive adoption.</p>
+                <div class="project-links">
+                    <a href="https://app.powerbi.com/Redirect?action=OpenApp&appId=e849dd7f-9d0a-4b6d-9b04-ceb11dd1478c&ctid=ee2d6d72-9535-4242-a077-acf185782f9b" target="_blank" class="project-link">
+                        Live Dashboard 
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="project-card fade-in delay-1">
+                <h3 class="project-title">Workload Analysis Platform</h3>
+                <div class="project-tech">
+                    <span>Python</span>
+                    <span>Power BI</span>
+                    <span>Forecasting</span>
+                </div>
+                <p class="project-desc">Streamlined the semi-annual workload analysis process for the university. Developed graphical visualizations to map planned vs. forecasted cash flow for active and pending projects, utilizing both eBuilder-generated data and custom Python forecasting algorithms.</p>
+                <div class="project-links">
+                    <a href="https://go.umd.edu/dpc-Workload-py" target="_blank" class="project-link">
+                        Python Version 
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                    </a>
+                    <a href="https://go.umd.edu/dpc-Workload-eb" target="_blank" class="project-link">
+                        eBuilder Version
+                    </a>
+                </div>
+            </div>
+
+            <div class="project-card fade-in delay-2">
+                <h3 class="project-title">Executive Recap & Inventory</h3>
+                <div class="project-tech">
+                    <span>Analytics</span>
+                    <span>Data Pipeline</span>
+                    <span>UX Design</span>
+                </div>
+                <p class="project-desc">Granular and high-level dashboards offering executive leadership deep insights into project schedules, budgets, and milestones. Replaced cumbersome manual spreadsheets with interactive visual tracking for the entire project portfolio inventory.</p>
+                <div class="project-links">
+                    <a href="https://go.umd.edu/dpc-ExecutiveRecap-All" target="_blank" class="project-link">
+                        Executive Recap 
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                    </a>
+                    <a href="https://go.umd.edu/dpc-ProgramInventory" target="_blank" class="project-link">
+                        Program Inventory
+                    </a>
+                </div>
+            </div>
+
+            <div class="project-card fade-in">
+                <h3 class="project-title">Workday Financial Dashboards</h3>
+                <div class="project-tech">
+                    <span>Workday API</span>
+                    <span>Power BI</span>
+                    <span>Reconciliation</span>
+                </div>
+                <p class="project-desc">Built post-migration exploratory interfaces allowing users to seamlessly search and filter expense transactions, invoices, and purchase order lines following the university-wide ERP transition, greatly reducing the data discovery friction.</p>
+                <div class="project-links">
+                    <a href="https://go.umd.edu/wd-expense" target="_blank" class="project-link">
+                        Expense Dashboard 
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                    </a>
+                    <a href="https://go.umd.edu/wd-po" target="_blank" class="project-link">
+                        PO Dashboard
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="container" id="contact">
+        <div class="contact-section fade-in">
+            <div class="contact-content">
+                <h2>Let's build something efficient.</h2>
+                <p>I'm always open to discussing new opportunities, data architecture challenges, or just talking about digital transformation strategies.</p>
+                
+                <div class="contact-info">
+                    <a href="mailto:lmadem@umd.edu" class="contact-item">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                        lmadem@umd.edu
+                    </a>
+                    <a href="tel:+13017688384" class="contact-item">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                        (301) 768-8384
+                    </a>
+                    <a href="https://linkedin.com/in/mademlohith" target="_blank" class="contact-item">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                        LinkedIn
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Lohith Madem. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer for Fade-in Animations
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const appearOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) {
+                    return;
+                } else {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, appearOptions);
+
+        fadeElements.forEach(element => {
+            appearOnScroll.observe(element);
+        });
+    </script>
+</body>
+</html>
